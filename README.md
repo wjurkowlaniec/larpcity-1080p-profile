@@ -18,7 +18,7 @@ A Windows launcher and the graphics preset used for a GTA VI story session on an
 
 1. Install LarpCity from its [official releases](https://github.com/larpcity/larp/releases) and configure your own lawfully obtained game files. The reference release is an **UPDATE** package. Follow its release notes for the required base installation.
 2. Set the target display to **1920×1080 at 60 Hz** in Windows.
-3. Clone or download this repository, then run the following from its folder in PowerShell. Use your actual Larp and game directories.
+3. Clone or download this repository, then run the following from its folder in PowerShell 7 (`pwsh`). Use your actual Larp and game directories.
 
 ```powershell
 .\Start-Larp.ps1 -LarpRoot 'D:\Larp' -GameDirectory 'D:\MyGame'
