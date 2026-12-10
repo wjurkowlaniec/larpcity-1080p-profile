@@ -1,0 +1,45 @@
+# LarpCity 1080p profile for Windows NVIDIA
+
+A Windows launcher and the graphics preset used for a GTA VI story session on an RTX 5090. The reported result was **about 30 rendered FPS and about 60 FPS with DLSS Frame Generation 2×** at 1920×1080 on a 60 Hz display, with no issues reported in that session. Treat these numbers as a reference for this PC and session. The 60 FPS setting is the game's frame-rate target.
+
+| Component | Reference setup |
+| --- | --- |
+| LarpCity | [v1.3.0-rc.1 Windows NVIDIA](https://github.com/larpcity/larp/releases/tag/v1.3.0-rc.1) |
+| Hardware | RTX 5090, driver 621.47, Core Ultra 9 285K, 128 GB RAM, PCIe Gen4 ×16 |
+| Output | 1920×1080 at 60 Hz, borderless |
+| Console profile | Xbox Series S |
+| Upscaling | DLSS Ultra Quality |
+| Frame generation | DLSS 2× |
+| Global illumination | Game default (Medium on the reference profile) |
+| Object detail distance | 0.25 |
+| NVIDIA shader heap | 2048 MiB for `larp.exe` |
+
+## Setup
+
+1. Install LarpCity from its [official releases](https://github.com/larpcity/larp/releases) and configure your own lawfully obtained game files. The reference release is an **UPDATE** package. Follow its release notes for the required base installation.
+2. Set the target display to **1920×1080 at 60 Hz** in Windows.
+3. Clone or download this repository, then run the following from its folder in PowerShell. Use your actual Larp and game directories.
+
+```powershell
+.\Start-Larp.ps1 -LarpRoot 'D:\Larp' -GameDirectory 'D:\MyGame'
+```
+
+If the installation already has a configured `game-dir.txt`, omit `-GameDirectory`. Add `-PrepareOnly` to validate the paths and install the preset without starting the game.
+
+## Profiles and saves
+
+The launcher creates `.local/data/7952987A/settings.ini` on first use and reuses that profile on later starts. Saves stay under `.local/data/7952987A/saves`. Existing settings in that profile take precedence so changes from F10 persist. Back up the entire profile before moving it. Use `-DataRoot 'D:\Larp\data'` to reuse an existing Larp data folder and its saves and settings.
+
+The script uses the installed runtime's cache. Logs from this launcher go to `.local/logs`. **F10** opens settings and **F9** controls the performance overlay.
+
+## Stability notes
+
+- Keep Global Illumination at the game's default. Ultra produced green and purple speckles on interior surfaces in the reference setup. The same issue was reproduced upstream. [LarpCity #4952](https://github.com/larpcity/larp/issues/4952)
+- The reference RTX 5090 uses LarpCity's documented 2048 MiB shader heap setting. If you need it, apply it separately from an administrator PowerShell using your installed `larp.exe`. [LarpCity troubleshooting guide](https://github.com/larpcity/larp/blob/v1.3.0-rc.1/docs/troubleshooting-and-crashes.md#2-detailed-fixes-for-common-errors)
+
+```powershell
+& 'D:\Larp\bin\larp.exe' nv-profile --mb 2048
+& 'D:\Larp\bin\larp.exe' nv-profile
+```
+
+This repository contains the launcher and configuration. LarpCity, game files, drivers, cache and saves come from your own installation.

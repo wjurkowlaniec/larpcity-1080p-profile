@@ -1,0 +1,9 @@
+.local/
+*.log
+*.zip
+*.exe
+*.dll
+cache/
+data/
+saves/
+storage/
