@@ -24,6 +24,10 @@ The walk-to-sweep window had one pipeline pending and 58.8 FPS. The first city w
 
 The table includes windows overlapping adjacent phases. Waterfront had a 62.0 ms frame at scene entry. Leonida Keys had a 659.4 ms frame at entry and a short pipeline compilation indicator during its sweep, between the periodic queue samples. These runs cover about one minute of timed checks per fixture. They support trying the 60 FPS Vodka profile and retaining the LarpCity fallback for longer sessions.
 
+The import check `20261215-motion-vodka-migrated-progress` loaded a working copy of the playing save. Screenshots confirmed movement across the room and a full camera turn. All 13 route windows reported 60.0 rendered FPS and 17.0 ms p95, with a longest frame of 19.4 ms. A 670.6 ms frame occurred before the route during scene entry. The runtime confirmed Neural Rendering at 1920×1080, the log contained no matching GPU or audio endpoint error lines, and the process closed. Audio playback and long-session stability were outside this check.
+
+After the run, all 12 save files and three storage files still matched the pre-import SHA-256 checks in both live profiles. The desktop `GTA6` shortcut now targets Vodka. `GTA6 - LarpCity` points to the original launcher and its warm cache. Progress from later sessions is written to the profile used for that session.
+
 ## Reference sessions, December 2026
 
 The tests used Windows, an RTX 5090, driver 621.47, a Core Ultra 9 285K and 128 GB RAM. The reference output was 1920×1080 at 60 Hz. The LarpCity build comparison below used Series S, DLSS Performance, FG off and warmed caches in Full House. Each run started from the same copy of the save with a timed walking sequence. Traffic and collisions could change the end position. The reported p95 in this table is the mean of the per-window p95 values across 20 gameplay windows.
