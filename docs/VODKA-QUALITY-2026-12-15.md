@@ -54,4 +54,6 @@ DLAA with 125% draw distance passed both short routes. The logs confirm full-res
 
 ## Longer session
 
-`18-city-soak` begins with the timed movement route and adds 45 minutes of repeated camera sweeps through the surrounding city scene. A separate quick run on a working copy of the playing save verifies that the chosen settings still load the player's progress.
+`18-city-soak` began with the timed movement route and repeated camera sweeps through the surrounding city scene. The player returned during the test and asked to stop it after approximately 29 minutes, then selected the look of that profile. Across 314 gameplay windows, the average was 59.66 FPS and the minimum was 49.9 FPS. Two long frames occurred near the end within a second of each other and the largest was 329.9 ms. The log recorded no GPU device loss or audio endpoint error. The scheduled 45-minute duration and follow-up reference comparisons were cut short.
+
+The active play profile now uses DLAA and 125% draw distance. A read-only comparison after the test verified the 15 save files and three storage files against the pre-test backup. The same Vodka v0.7.5 executable and its warm cache start through the `GTA6` shortcut. The original playing profile is backed up locally. Restoring `upscaler_mode = ultra quality` and setting `draw_scale = 100%` reproduces the previous image settings.
