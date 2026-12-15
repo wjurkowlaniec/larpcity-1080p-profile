@@ -34,7 +34,7 @@ The script uses the installed runtime's cache. Logs from this launcher go to `.l
 
 ## Vodka at 1080p
 
-Install [Vodka v0.7.5](https://github.com/skuza-oss/vodka/releases/tag/v0.7.5) and use its **Get Runtimes** flow to install the NVIDIA DLSS and Neural Rendering components. `Start-Vodka.ps1` uses Series S, 1920×1080 at a 60 FPS target, DLSS Ultra Quality, Neural Rendering on and FG off. It reuses Vodka's own cache. Use `-PrepareOnly` to create the profile, then copy `saves` and `storage` from a closed, backed-up installation into `Vodka\data\7952987A` for the first import. Logs go to `.local/logs`.
+Install [Vodka v0.7.5](https://github.com/skuza-oss/vodka/releases/tag/v0.7.5) and use its **Get Runtimes** flow to install the NVIDIA DLSS and Neural Rendering components. `Start-Vodka.ps1` uses Series S, 1920×1080 at a 60 FPS target, DLSS Ultra Quality, Neural Rendering on and FG off. It enables VSync at launch for the fixed 60 Hz display. It reuses Vodka's own cache. Use `-PrepareOnly` to create the profile, then copy `saves` and `storage` from a closed, backed-up installation into `Vodka\data\7952987A` for the first import. Logs go to `.local/logs`.
 
 ```powershell
 .\Start-Vodka.ps1 -VodkaRoot 'D:\Vodka' -GameDirectory 'D:\MyGame'

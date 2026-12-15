@@ -28,6 +28,8 @@ The import check `20261215-motion-vodka-migrated-progress` loaded a working copy
 
 After the run, all 12 save files and three storage files still matched the pre-import SHA-256 checks in both live profiles. The desktop `GTA6` shortcut now targets Vodka. `GTA6 - LarpCity` points to the original launcher and its warm cache. Progress from later sessions is written to the profile used for that session.
 
+After the player reported a horizontal split during 60 FPS play, the Windows output was checked at 1920×1080 and 60 Hz. The play launcher already set `LARP_NO_TEARING=1`. It now also sets `LARP_VSYNC=1` for the next start. Vodka v0.7.5 reads the setting once and uses a presentation interval of one with FG disabled. The player's running session was left open, so the visual result with VSync is still pending. [Vodka v0.7.5 presentation code](https://github.com/skuza-oss/vodka/blob/v0.7.5/crates/larp-gpu/src/host.rs#L14785-L14815)
+
 ## Reference sessions, December 2026
 
 The tests used Windows, an RTX 5090, driver 621.47, a Core Ultra 9 285K and 128 GB RAM. The reference output was 1920×1080 at 60 Hz. The LarpCity build comparison below used Series S, DLSS Performance, FG off and warmed caches in Full House. Each run started from the same copy of the save with a timed walking sequence. Traffic and collisions could change the end position. The reported p95 in this table is the mean of the per-window p95 values across 20 gameplay windows.
