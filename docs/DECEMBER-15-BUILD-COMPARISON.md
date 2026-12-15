@@ -25,3 +25,9 @@ The archived reference is separate from the reproducible settings preset in this
 | `reference-075`, v1.3.0-rc.1 | Same output and FG, object detail distance 0.75 | 30.0 | 30.0 FPS | 33.4–33.5 ms |
 
 Each run contributed seven approximately five-second route windows. The reference executable matched the archived hash. The frame measurements are from the game's presentation log and the FG mode is from its creation log. The 0.75 launch logged that the game applied the higher value. Mean draw calls rose from 5,403 to 5,518 per frame, with some scene variation. Object detail distance 0.75 is a reasonable trial on this PC. Longer gameplay and a visual comparison of distant objects are still open.
+
+## First v1.4-rc.1 start
+
+`rc14-warmup` used a fresh cache. It verified the 1080p launch, scripted controller and 2,048 MiB NVIDIA driver shader heap. After more than four minutes the loading sequence still showed 80,286 pending pipelines and one draw per frame. The test stopped there, preserving its partial cache for another attempt. The 60 FPS logged during loading is excluded from gameplay results.
+
+The v1.3.1 stable test uses its own cache with a copy of the translated shaders from the previously tested v1.3.1-rc.3-test1. It starts with a fresh pipeline directory. Release notes document changes to some shader programs since that candidate, so the stable runtime still validates the copied artifacts and rebuilds what it needs. [v1.3.1-rc.4 cache notes](https://github.com/larpcity/larp/releases/tag/v1.3.1-rc.4)
