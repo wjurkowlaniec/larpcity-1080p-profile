@@ -26,6 +26,7 @@ The archived reference is separate from the reproducible settings preset in this
 | `reference-native`, v1.3.0-rc.1 | 1080p, DLSS Native at a reported 1920×1072 after alignment, DLSS FG 2× confirmed, object detail distance 0.5 | 30.0 | 30.0 FPS | 33.4–33.5 ms |
 | `rc14-050`, v1.4-rc.1 | 1080p, DLSS Ultra Quality at 1472×832, DLSS FG 2× confirmed, object detail distance 0.5 | 29.97 | 29.8 FPS | 33.5–33.6 ms |
 | `stable131-050`, v1.3.1 stable | Same settings as `reference-050`, FG 2× confirmed. Five qualifying windows, below the six-window threshold. | 30.0 | 30.0 FPS | 33.5 ms |
+| `vodka075-neural`, Vodka v0.7.5 | 1080p, DLSS Neural Rendering confirmed. Streamline reported one presented frame per game frame. | 60.0 | 60.0 FPS | 16.9–17.1 ms |
 
 Each reference run contributed seven approximately five-second route windows. The reference executable matched the archived hash. The frame measurements are from the game's presentation log and the FG mode is from its creation log. The 0.75 launch logged that the game applied the higher value. Mean draw calls rose from 5,403 to 5,518 per frame, with some scene variation. Object detail distance 0.75 is a reasonable trial on this PC. Longer gameplay and a visual comparison of distant objects are still open.
 
@@ -47,4 +48,14 @@ The v1.3.1 stable test uses its own cache with a copy of the translated shaders 
 
 `vodka075-warmup` used the official portable package, checked runtime components and a local NVIDIA-signed Neural Rendering model. The log selected `route=SignedNgx` on driver 621.47. That line identifies the runtime path. Successful model execution needs a later gameplay log or capture. The first run made faster progress after about four minutes and still had 5,914 pending pipelines at the last sample, around seven minutes after launch. The partial cache was retained for another start. The log showed an unset shader heap profile for `vodka.exe`. The Windows driver profile was kept as configured.
 
-On `vodka075-warmup-retry`, the remaining queue reached zero and the game entered Full House. At `10:41:52.095 UTC` the log confirmed the first evaluated Neural Rendering frame at 1920×1080 with depth and motion vectors at 1472×832. Several gameplay windows reached 60 rendered FPS during this warm-up check. Streamline reported `presented_each=1` in its sampled status messages while the profile requested FG 2×. These messages did not verify frame doubling. Use a separate route pass for the performance comparison.
+On `vodka075-warmup-retry`, the remaining queue reached zero and the game entered Full House. At `10:41:52.095 UTC` the log confirmed the first evaluated Neural Rendering frame at 1920×1080 with depth and motion vectors at 1472×832. Several gameplay windows reached 60 rendered FPS during this warm-up check.
+
+On the warm `vodka075-neural` pass, the log confirmed model evaluation again at `11:04:28.460 UTC`. All seven timed route windows had an empty pipeline queue and reported 60.0 rendered FPS. The longest frame in those windows was 18.2 ms. An earlier city-entry window included a 771.6 ms frame. The route showed no matching crash or GPU device error lines and the test process closed at the end.
+
+The profile requested FG 2× and Streamline repeatedly logged `presented_each=1`. The harness marks this run ineligible for the matched FG 2× comparison. The valid observation is the engine's 60 rendered FPS with Neural Rendering active in this Vodka profile. Runtime defaults, rendering paths and draw workloads varied across candidates, so the results cannot isolate the cost of Neural Rendering. No longer session, matched visual captures or input-latency measurement was made in this comparison.
+
+## Decision
+
+Keep the current 1080p playing profile. A read-only check after the tests confirmed that the active data directory still matched the archived configuration and saves and that the executable SHA-256 remained identical. The test cache rebuilds stayed in the candidate directories.
+
+For greater draw distance, trial object detail distance 0.75 on the reference profile. For a sharper image, test DLSS Native as a separate change. The stable LarpCity build is worth a visual check where its NVIDIA shadow and geometry fixes apply. Vodka v0.7.5 is the strongest candidate for a longer 60 FPS session with Neural Rendering given its warm-route result. Test repeated scene transitions and watch for long frames like the one at city entry before switching the playing profile.
