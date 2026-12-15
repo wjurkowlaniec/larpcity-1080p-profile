@@ -32,6 +32,10 @@ The launcher creates `.local/data/7952987A/settings.ini` on first use and reuses
 
 The script uses the installed runtime's cache. Logs from this launcher go to `.local/logs`. **F10** opens settings and **F9** controls the performance overlay.
 
+## Agent-driven optimization
+
+Use the [agent guide](AGENTS.md) to reproduce the optimization loop with copied saves, fresh test profiles and controlled A/B comparisons. The [optimization log](docs/OPTIMIZATION-LOG.md) records the builds tested, measured results, limits and a template for future runs.
+
 ## Stability notes
 
 - Keep Global Illumination at the game's default. Ultra produced green and purple speckles on interior surfaces in the reference setup. The same issue was reproduced upstream. [LarpCity #4952](https://github.com/larpcity/larp/issues/4952)

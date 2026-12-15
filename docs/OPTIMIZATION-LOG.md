@@ -1,0 +1,51 @@
+# Optimization log
+
+## Reference sessions, December 2026
+
+The tests used Windows, an RTX 5090, driver 621.47, a Core Ultra 9 285K and 128 GB RAM. The reference output was 1920×1080 at 60 Hz. The LarpCity build comparison below used Series S, DLSS Performance, FG off and warmed caches in Full House. Each run started from the same copy of the save with a timed walking sequence. Traffic and collisions could change the end position. The reported p95 in this table is the mean of the per-window p95 values across 20 gameplay windows.
+
+| LarpCity Windows NVIDIA build | Scenario and outcome | Rendered FPS | Mean window p95 |
+| --- | --- | ---: | ---: |
+| [v1.2.6-rc.2](https://github.com/larpcity/larp/releases/tag/v1.2.6-rc.2) | Separate prologue run after warm-up, including the first gameplay window. Excluded from the Full House comparison. | 13.44 | — |
+| [v1.3.0-rc.1](https://github.com/larpcity/larp/releases/tag/v1.3.0-rc.1), `a6a5cf9` | Full House baseline and selected reference runtime. | 44.69 | 36.87 ms |
+| [v1.3.0 stable](https://github.com/larpcity/larp/releases/tag/v1.3.0) | Full House candidate. | 39.61 | 40.98 ms |
+| [v1.3.1-rc.2](https://github.com/larpcity/larp/releases/tag/v1.3.1-rc.2) | Full House candidate. | 39.19 | 41.29 ms |
+| [v1.3.1-rc.3-test1](https://github.com/larpcity/larp/releases/tag/v1.3.1-rc.3-test1) | Full House candidate. | 31.82 | 49.10 ms |
+
+Other runs on v1.3.0-rc.1 with FG off reached 51.14 rendered FPS in a five-minute prologue run, 47.53 in the Leonida Keys house and 44.77 around Starlet Motel. The slow waterfront view reached 33.7–34.2 FPS. A short drive and a water transition were also observed. A longer city drive and rural route would expand coverage.
+
+| Other candidate | How far the test got |
+| --- | --- |
+| Vodka v0.4.6, v0.4.8 and v0.4.9 | Isolated starts ended with exception `0x80000003` before a valid gameplay window. The [v0.4.9](https://github.com/skuza-oss/vodka/releases/tag/v0.4.9) cold-cache retry also failed. |
+| kilo-nvidia landing11 | Reached a 3D scene on a cold cache. The warm retry hit `0x80000003` after an audio endpoint warning. No comparable gameplay score. |
+| VIctory-RTX v4.2.2 | Isolated startup check. No comparable gameplay score was recorded. |
+| AmericasLauncher v2.5.5 and v2.6.2 | Launcher versions evaluated separately from the LarpCity runtime. No independent rendering score. |
+| LarpCity v1.3.1-rc.4 and [v1.3.1 stable](https://github.com/larpcity/larp/releases/tag/v1.3.1) | Release notes reviewed. Neither build has a result in the recorded Full House series. |
+| Local v1.3.0-rc.1 with a Windows display power request | Live-session check. Windows reported `ES_DISPLAY_REQUIRED` active. Gameplay continued after two manual display power cycles and Windows recorded zero HDMI endpoint changes in that interval. Recovery after actual endpoint loss remained unverified. [Audio issue and related upstream patch](https://github.com/larpcity/larp/issues/5095) · [PR #919](https://github.com/larpcity/larp/pull/919) |
+
+## Decisions and follow-up
+
+- **Retain v1.3.0-rc.1 as the measured reference.** It led the recorded Full House comparison. A fair next release test pairs it with a newer official NVIDIA build on warmed caches, using a city route and the slow waterfront view.
+- **Check CPU power before lowering image quality.** On this PC, a prologue control measured 30.19 rendered FPS. Changing only AC CPU energy preference on the test plan produced 49.50 and 49.80 FPS on repeats, then 49.90 on the active plan. The result is specific to that machine and power configuration. The Gen4 telemetry did not establish a bandwidth bottleneck. A Gen4 versus Gen5 test would require the same RAM and power settings.
+- **Keep FG trade-offs visible.** On Full House, Streamline DLSS FG 2× went from 44.69 to 44.29 rendered FPS and about the same average window p95. Taco Bomb fell from 52.05 to 46.73 rendered FPS. The later gameplay preset in this repository uses DLSS Ultra Quality and DLSS FG 2×, with about 30 rendered FPS and about 60 with FG reported by the player. Those later figures describe a play session. Use the controlled FG-off runs for build comparisons. Input latency was not instrumented.
+- **Separate visual issues from throughput.** Default GI avoided the purple and green speckles seen with GI Ultra. Raising object detail distance from 0.25 to 0.5 was a later local setting change without a recorded matched A/B. The shipped 0.25 remains the reference. [GI issue](https://github.com/larpcity/larp/issues/4952)
+- **Label experimental mods.** The OptiScaler-DLSS5 1.3.0 neural-rendering test reached Full House. NR on and off measured 37.23 and 35.85 rendered FPS respectively, with different draw counts. Treat that as a feature check. Use matched scenes and repeat runs to estimate performance cost.
+
+## Append an entry after each comparison
+
+Copy the template into this log. Add the test date and run IDs so another agent can recover the local files. Record unknowns explicitly. Keep machine-specific file paths, account identifiers and saved game data in the ignored local run folder.
+
+```markdown
+### YYYY-MM-DD — change under test
+
+- Goal and hypothesis
+- A / B and the single variable changed
+- Runtime version and executable SHA-256, game version, OS, driver and hardware
+- Effective profile, output and render size, FG mode/backend, mods and environment overrides
+- Save label, start position, camera/input route and scene verification
+- Cache state, warm-up, measurement interval and repeat count
+- A / B rendered FPS, measured FG output, slowest window, p95/p99 and measurement source
+- Stutters, artifacts, responsiveness, audio, crashes and save behavior
+- Local run IDs, relevant timestamps and sanitized log excerpts
+- Decision, previous value for rollback and next useful experiment
+```
