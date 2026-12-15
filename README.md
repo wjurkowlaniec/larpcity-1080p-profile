@@ -2,7 +2,7 @@
 
 ## Preferred launch with Vodka
 
-The preferred profile on the reference PC uses **Vodka v0.7.5, 1920×1080 at a 60 FPS target, DLSS Ultra Quality and DLSS 5 Neural Rendering**, with VSync and FG off. The player preferred the controller response in this setup. The benchmark confirmed 60 rendered FPS in the timed movement windows on the imported save. [Movement results](docs/OPTIMIZATION-LOG.md#december-15-vodka-movement-check)
+The preferred profile on the reference PC uses **Vodka v0.7.5, 1920×1080 at a 60 FPS target, DLSS Ultra Quality and DLSS 5 Neural Rendering**, with VSync on and Frame Generation off. The benchmark with VSync off confirmed 60 rendered FPS in the timed movement windows on the imported save. [Movement results](docs/OPTIMIZATION-LOG.md#december-15-vodka-movement-check)
 
 On the reference PC, open the desktop shortcut **GTA6**. For a new installation, install [Vodka v0.7.5](https://github.com/skuza-oss/vodka/releases/tag/v0.7.5) and use **Get Runtimes** to install NVIDIA DLSS and Neural Rendering. Run the launcher from PowerShell 7 with your own paths.
 
