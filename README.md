@@ -1,6 +1,20 @@
-# LarpCity 1080p profile for Windows NVIDIA
+# GTA VI 1080p profiles for Windows NVIDIA
 
-A Windows launcher and the graphics preset used for a GTA VI story session on an RTX 5090. The reported result was **about 30 rendered FPS and about 60 FPS with DLSS Frame Generation 2×** at 1920×1080 on a 60 Hz display, with no issues reported in that session. Treat these numbers as a reference for this PC and session. The 60 FPS setting is the game's frame-rate target.
+## Preferred launch with Vodka
+
+The preferred profile on the reference PC uses **Vodka v0.7.5, 1920×1080 at a 60 FPS target, DLSS Ultra Quality and DLSS 5 Neural Rendering**, with VSync and FG off. The player preferred the controller response in this setup. The benchmark confirmed 60 rendered FPS in the timed movement windows on the imported save. [Movement results](docs/OPTIMIZATION-LOG.md#december-15-vodka-movement-check)
+
+On the reference PC, open the desktop shortcut **GTA6**. For a new installation, install [Vodka v0.7.5](https://github.com/skuza-oss/vodka/releases/tag/v0.7.5) and use **Get Runtimes** to install NVIDIA DLSS and Neural Rendering. Run the launcher from PowerShell 7 with your own paths.
+
+```powershell
+.\Start-Vodka.ps1 -VodkaRoot 'D:\Vodka' -GameDirectory 'D:\MyGame'
+```
+
+Use `-PrepareOnly` to create the profile. For a first import, copy `saves` and `storage` from a closed, backed-up installation into `Vodka\data\7952987A`. The launcher uses Vodka's own cache and writes logs to `.local/logs`.
+
+## LarpCity fallback profile
+
+The earlier story session on the RTX 5090 reported **about 30 rendered FPS and about 60 FPS with DLSS Frame Generation 2×** at 1920×1080 on a 60 Hz display. On the reference PC, use the desktop shortcut **GTA6 - LarpCity** for this profile.
 
 | Component | Reference setup |
 | --- | --- |
@@ -14,7 +28,7 @@ A Windows launcher and the graphics preset used for a GTA VI story session on an
 | Object detail distance | 0.25 |
 | NVIDIA shader heap | 2048 MiB for `larp.exe` |
 
-## Setup
+### LarpCity setup
 
 1. Install LarpCity from its [official releases](https://github.com/larpcity/larp/releases) and configure your own lawfully obtained game files. The reference release is an **UPDATE** package. Follow its release notes for the required base installation.
 2. Set the target display to **1920×1080 at 60 Hz** in Windows.
@@ -26,19 +40,13 @@ A Windows launcher and the graphics preset used for a GTA VI story session on an
 
 If the installation already has a configured `game-dir.txt`, omit `-GameDirectory`. Add `-PrepareOnly` to validate the paths and install the preset without starting the game.
 
-## Profiles and saves
+### LarpCity profiles and saves
 
 The launcher creates `.local/data/7952987A/settings.ini` on first use and reuses that profile on later starts. Saves stay under `.local/data/7952987A/saves`. Existing settings in that profile take precedence so changes from F10 persist. Back up the entire profile before moving it. Use `-DataRoot 'D:\Larp\data'` to reuse an existing Larp data folder and its saves and settings.
 
 The script uses the installed runtime's cache. Logs from this launcher go to `.local/logs`. **F10** opens settings and **F9** controls the performance overlay.
 
-## Vodka at 1080p
-
-Install [Vodka v0.7.5](https://github.com/skuza-oss/vodka/releases/tag/v0.7.5) and use its **Get Runtimes** flow to install the NVIDIA DLSS and Neural Rendering components. `Start-Vodka.ps1` uses Series S, 1920×1080 at a 60 FPS target, DLSS Ultra Quality, Neural Rendering on and FG off. It enables VSync at launch for the fixed 60 Hz display. It reuses Vodka's own cache. Use `-PrepareOnly` to create the profile, then copy `saves` and `storage` from a closed, backed-up installation into `Vodka\data\7952987A` for the first import. Logs go to `.local/logs`.
-
-```powershell
-.\Start-Vodka.ps1 -VodkaRoot 'D:\Vodka' -GameDirectory 'D:\MyGame'
-```
+### Returning to LarpCity after playing in Vodka
 
 To roll back after playing, back up both profiles with the game closed. Transfer the latest `saves` and `storage` together into a fresh LarpCity profile before opening it. Keep the two runtime caches with their respective builds. Each launcher retains the progress from its own profile between sessions.
 

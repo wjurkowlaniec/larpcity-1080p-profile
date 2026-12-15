@@ -28,7 +28,7 @@ The import check `20261215-motion-vodka-migrated-progress` loaded a working copy
 
 After the run, all 12 save files and three storage files still matched the pre-import SHA-256 checks in both live profiles. The desktop `GTA6` shortcut now targets Vodka. `GTA6 - LarpCity` points to the original launcher and its warm cache. Progress from later sessions is written to the profile used for that session.
 
-After the player reported a horizontal split during 60 FPS play, the Windows output was checked at 1920×1080 and 60 Hz. The play launcher already set `LARP_NO_TEARING=1`. It now also sets `LARP_VSYNC=1` for the next start. Vodka v0.7.5 reads the setting once and uses a presentation interval of one with FG disabled. The player's running session was left open, so the visual result with VSync is still pending. [Vodka v0.7.5 presentation code](https://github.com/skuza-oss/vodka/blob/v0.7.5/crates/larp-gpu/src/host.rs#L14785-L14815)
+The player reported a horizontal split during 60 FPS play at 1920×1080 and 60 Hz. Explicit VSync was prepared for the next launch, then turned off at the player's request. The player preferred Vodka's controller response during normal play with VSync off. The preferred launcher now explicitly sets `LARP_VSYNC=0` and uses `LARP_NO_TEARING=1`. Controller latency and the effect of enabling VSync were unmeasured. [Vodka v0.7.5 presentation code](https://github.com/skuza-oss/vodka/blob/v0.7.5/crates/larp-gpu/src/host.rs#L14785-L14815)
 
 ## Reference sessions, December 2026
 

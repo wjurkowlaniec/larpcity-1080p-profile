@@ -1,6 +1,6 @@
 # Agent guide for optimizing the 1080p profile
 
-Use this workflow when asked to tune, benchmark or update this profile. Start from the [README](README.md) and read the [optimization log](docs/OPTIMIZATION-LOG.md) before choosing an experiment. Treat `preset/settings.ini` as the shipped reference. Use the user's resolution, refresh rate and priorities as the acceptance criteria. For the reference PC, target a consistent 30 rendered FPS with headroom in difficult scenes, then assess delivery at 60 Hz with Frame Generation (FG) 2× and the user's preferred image quality.
+Use this workflow when asked to tune, benchmark or update this profile. Start from the [README](README.md) and read the [optimization log](docs/OPTIMIZATION-LOG.md) before choosing an experiment. Use the user's resolution, refresh rate and priorities as the acceptance criteria. The preferred profile on the reference PC targets 60 rendered FPS on Vodka with Neural Rendering, VSync off and Frame Generation (FG) off. The LarpCity fallback in `preset/settings.ini` targets 30 rendered FPS with FG 2× for 60 Hz delivery.
 
 ## Set up a fair comparison
 
