@@ -14,7 +14,15 @@ Vodka v0.7.5 ran at 1920×1080 with Series S, DLSS Ultra Quality, DLSS 5 Neural 
 | Camera sweep | 2 | 58.7–59.9 | 18.4–23.3 ms | 27.0 ms |
 | Walk and pan | 3 | 59.0–60.0 | 16.9–19.8 ms | 24.3 ms |
 
-The walk-to-sweep window had one pipeline pending and 58.8 FPS. The first city window included a 633.3 ms frame before the measured route. The user-facing save was copied and checked by hash; all motion runs use separate working copies. The existing LarpCity build and warm cache are the rollback reference.
+The walk-to-sweep window had one pipeline pending and 58.8 FPS. The first city window included a 633.3 ms frame before the measured route. The user-facing save was copied and checked by hash. All motion runs use separate working copies. The existing LarpCity build and warm cache are the rollback reference.
+
+| Fixture | Rendered FPS across route windows | Window p95 range | Longest frame on route | Verification |
+| --- | ---: | ---: | ---: | --- |
+| Full House | 58.7–60.0, 13 windows | 16.9–23.3 ms | 27.0 ms | Walk to the crossing, full camera turn, then walk to the storefront. |
+| Waterfront | 60.0, 13 windows | 17.0–17.2 ms | 26.4 ms | Short walk on the terrace and full turn past the house, trees and water. |
+| Leonida Keys | 60.0, 13 windows | 17.0–17.3 ms | 21.7 ms | Camera turn confirmed. Movement remained by the bathroom doorway, so this is a limited interior check. |
+
+The table includes windows overlapping adjacent phases. Waterfront had a 62.0 ms frame at scene entry. Leonida Keys had a 659.4 ms frame at entry and a short pipeline compilation indicator during its sweep, between the periodic queue samples. These runs cover about one minute of timed checks per fixture. They support trying the 60 FPS Vodka profile and retaining the LarpCity fallback for longer sessions.
 
 ## Reference sessions, December 2026
 

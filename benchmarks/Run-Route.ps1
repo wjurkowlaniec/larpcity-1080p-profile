@@ -56,7 +56,7 @@ if ($Capture) {
     Add-Type -AssemblyName System.Drawing
     $captureTimes = @(foreach ($phase in $phases) {
         if ($phase.name -eq 'camera-sweep') { $phase.start..($phase.end - 1) }
-        else { $phase.start + [int][math]::Floor($phase.seconds / 2) }
+        else { $phase.start + [int][math]::Floor(($phase.end - $phase.start) / 2) }
     })
     $captureIndex = 0
 }
