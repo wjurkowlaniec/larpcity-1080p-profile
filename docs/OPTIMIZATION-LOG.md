@@ -30,6 +30,15 @@ After the run, all 12 save files and three storage files still matched the pre-i
 
 The player reported a horizontal split during 60 FPS play at 1920×1080 and 60 Hz and liked Vodka's controller response with VSync off. The latest preference is to enable VSync. The play launcher sets `LARP_VSYNC=1` alongside `LARP_NO_TEARING=1`. Controller latency and the effect of enabling VSync were unmeasured. [Vodka v0.7.5 presentation code](https://github.com/skuza-oss/vodka/blob/v0.7.5/crates/larp-gpu/src/host.rs#L14785-L14815)
 
+### Image quality options reviewed on December 15
+
+- **More distant detail.** Vodka v0.7.5 offers `draw_scale` at 100%, 125% and 150% in F10. A 100% to 125% trial would test object and grass detail in the city and at the waterfront with crowd density, traffic and DLSS held fixed. [Vodka settings](https://github.com/skuza-oss/vodka/blob/v0.7.5/crates/larp-game/src/settings.rs#L665-L674)
+- **Sharper image.** Native / DLAA at 1080p is an experimental Series S option. Test it independently and verify effective resolution in F9 because the runtime can fall back to Quality. [Vodka documentation](https://github.com/skuza-oss/vodka/blob/v0.7.5/README.md#native-dlss-frame-generation-on-rtx-20304050-built-in-mfg-unlocker)
+- **No Filter v1.0.0.** Open-source Luau script for game build 1.0.2.1 using VISE. It removes the warm yellow-green tint and vignette. This is a color and post-processing change. [No Filter](https://github.com/keiranross/nofilter) · [VISE v0.6.0](https://github.com/letilav0/VISE/releases/tag/v0.6.0)
+- **HDR Larp v1.3.0.** ReShade add-on for HDR10 and RenoDX tone mapping on D3D12 Larp forks. Test Vodka's built-in HDR first on an HDR-capable output. Compatibility of the add-on with this exact 1080p Vodka profile is unverified. [HDR Larp](https://github.com/sov87/hdr-larp/releases/tag/v1.3.0)
+- **Ultimate Leonida 1.0.1.** The creator lists Vodka support and combines OptiScaler DLSS 5 with a ReShade preset. The reference profile already runs Vodka's native Neural Rendering. [Author's release](https://www.patreon.com/UltimateGraphics/posts/gta-6-ultimate-1-178017576)
+- **Vodka PRO v0.7.0-pro.2.** An unmaintained fork from the older Vodka 0.7.0 base. The author describes changes to ray-traced shadows, reflection reconstruction and clouds. This would require its own runtime and a matched route benchmark. [Project and maintenance status](https://github.com/GCSC666/VODKA-PRO) · [Release](https://github.com/GCSC666/VODKA-PRO/releases/tag/v0.7.0-pro.2)
+
 ## Reference sessions, December 2026
 
 The tests used Windows, an RTX 5090, driver 621.47, a Core Ultra 9 285K and 128 GB RAM. The reference output was 1920×1080 at 60 Hz. The LarpCity build comparison below used Series S, DLSS Performance, FG off and warmed caches in Full House. Each run started from the same copy of the save with a timed walking sequence. Traffic and collisions could change the end position. The reported p95 in this table is the mean of the per-window p95 values across 20 gameplay windows.
