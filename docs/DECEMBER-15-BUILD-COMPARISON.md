@@ -13,6 +13,14 @@ Before opening a newer build, the existing v1.3.0-rc.1 `Larp` directory was copi
 | [LarpCity v1.3.1 stable](https://github.com/larpcity/larp/releases/tag/v1.3.1) | NVIDIA mesh rendering and sun-shadow fixes. Useful stable comparison. | NVIDIA FULL asset verified with the upstream SHA-256. |
 | [LarpCity v1.4-rc.1](https://github.com/larpcity/larp/releases/tag/v1.4-rc.1) | Test build with ray-tracing fixes and changes relevant to shadow, smoke and fire rendering. The first run needs a full shader rebuild. | NVIDIA FULL asset verified with the upstream SHA-256. |
 | [Vodka v0.7.5](https://github.com/skuza-oss/vodka/releases/tag/v0.7.5) | Alternative runtime with experimental DLSS Neural Rendering and optional Reflex 2 Frame Warp. | Portable asset verified with the upstream SHA-256. |
-| [Darner v2026.12.14.08](https://github.com/tyr0nsur/Darner/releases/tag/v2026.12.14.08) | Another available candidate for a future graphics comparison. | Release reviewed. |
+| [Darner v2026.12.14.08](https://github.com/tyr0nsur/Darner/releases/tag/v2026.12.14.08) | Adds supersampling for a sharper image. The release notes list a compatibility limitation with NVIDIA Streamline FG. | Release reviewed. |
 
 The archived reference is separate from the reproducible settings preset in this repository. For the controlled build comparisons, the test launcher disables external mods and sets object detail distance to 0.5. The 0.75 test changes only that setting. Neural Rendering is evaluated separately and requires an execution log showing that the model actually ran.
+
+## Measured reference
+
+| Local run ID | Output and FG | Mean rendered FPS | Slowest window | Window p95 range |
+| --- | --- | ---: | ---: | ---: |
+| `reference-050`, v1.3.0-rc.1 | 1080p, DLSS Ultra Quality at 1472×832, DLSS FG 2× confirmed | 30.0 | 30.0 FPS | 33.4–33.5 ms |
+
+Seven approximately five-second route windows reached the same rendered rate. The reference executable matched the archived hash. The frame measurements are from the game's presentation log and the FG mode is from its creation log.
