@@ -22,5 +22,6 @@ The archived reference is separate from the reproducible settings preset in this
 | Local run ID | Output and FG | Mean rendered FPS | Slowest window | Window p95 range |
 | --- | --- | ---: | ---: | ---: |
 | `reference-050`, v1.3.0-rc.1 | 1080p, DLSS Ultra Quality at 1472×832, DLSS FG 2× confirmed | 30.0 | 30.0 FPS | 33.4–33.5 ms |
+| `reference-075`, v1.3.0-rc.1 | Same output and FG, object detail distance 0.75 | 30.0 | 30.0 FPS | 33.4–33.5 ms |
 
-Seven approximately five-second route windows reached the same rendered rate. The reference executable matched the archived hash. The frame measurements are from the game's presentation log and the FG mode is from its creation log.
+Each run contributed seven approximately five-second route windows. The reference executable matched the archived hash. The frame measurements are from the game's presentation log and the FG mode is from its creation log. The 0.75 launch logged that the game applied the higher value. Mean draw calls rose from 5,403 to 5,518 per frame, with some scene variation. Object detail distance 0.75 is a reasonable trial on this PC. Longer gameplay and a visual comparison of distant objects are still open.
