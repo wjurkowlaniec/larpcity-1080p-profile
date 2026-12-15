@@ -25,8 +25,9 @@ The archived reference is separate from the reproducible settings preset in this
 | `reference-075`, v1.3.0-rc.1 | Same output and FG, object detail distance 0.75 | 30.0 | 30.0 FPS | 33.4–33.5 ms |
 | `reference-native`, v1.3.0-rc.1 | 1080p, DLSS Native at a reported 1920×1072 after alignment, DLSS FG 2× confirmed, object detail distance 0.5 | 30.0 | 30.0 FPS | 33.4–33.5 ms |
 | `rc14-050`, v1.4-rc.1 | 1080p, DLSS Ultra Quality at 1472×832, DLSS FG 2× confirmed, object detail distance 0.5 | 29.97 | 29.8 FPS | 33.5–33.6 ms |
+| `stable131-050`, v1.3.1 stable | Same settings as `reference-050`, FG 2× confirmed. Five qualifying windows, below the six-window threshold. | 30.0 | 30.0 FPS | 33.5 ms |
 
-Each run contributed seven approximately five-second route windows. The reference executable matched the archived hash. The frame measurements are from the game's presentation log and the FG mode is from its creation log. The 0.75 launch logged that the game applied the higher value. Mean draw calls rose from 5,403 to 5,518 per frame, with some scene variation. Object detail distance 0.75 is a reasonable trial on this PC. Longer gameplay and a visual comparison of distant objects are still open.
+Each reference run contributed seven approximately five-second route windows. The reference executable matched the archived hash. The frame measurements are from the game's presentation log and the FG mode is from its creation log. The 0.75 launch logged that the game applied the higher value. Mean draw calls rose from 5,403 to 5,518 per frame, with some scene variation. Object detail distance 0.75 is a reasonable trial on this PC. Longer gameplay and a visual comparison of distant objects are still open.
 
 DLSS Native kept the average and the window p95 range, with a longest frame of 41.5 ms in the measured route (reference 33.6 ms). This is a separate image-quality option from the higher distance setting. The two were not combined in the measured trials.
 
@@ -39,6 +40,8 @@ DLSS Native kept the average and the window p95 range, with a longest frame of 4
 The v1.3.1 stable test uses its own cache with a copy of the translated shaders from the previously tested v1.3.1-rc.3-test1. It starts with a fresh pipeline directory. Release notes document changes to some shader programs since that candidate, so the stable runtime still validates the copied artifacts and rebuilds what it needs. [v1.3.1-rc.4 cache notes](https://github.com/larpcity/larp/releases/tag/v1.3.1-rc.4)
 
 `stable131-warmup` stayed in the front end for more than four minutes. The last pre-stop log showed 57,678 pending pipelines and 14 draws per frame. The controlled stop left the cache in its separate runtime directory. The run produced no valid gameplay FPS window.
+
+`stable131-warmup-retry` completed the menu and city pipeline queues. In the warmed `stable131-050` pass, two route windows still had one pipeline in progress and were omitted from the table. Both of those windows also reported 30.0 rendered FPS. One frame took 915.7 ms before the scripted route, in a city window ending 84.9 seconds after launch. The five ranked-window candidates show normal pacing on the route but the run falls short of a full comparison by the preset sampling rule.
 
 ## First Vodka v0.7.5 start
 
