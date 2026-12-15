@@ -4,6 +4,8 @@
 
 See the [December 15 comparison](DECEMBER-15-BUILD-COMPARISON.md) for the archived reference build, newly verified candidates and benchmark results.
 
+See the [60 FPS Vodka quality comparison](VODKA-QUALITY-2026-12-15.md) for the evening tests with VSync and Neural Rendering.
+
 ## December 15 Vodka movement check
 
 Vodka v0.7.5 ran at 1920×1080 with Series S, DLSS Ultra Quality, DLSS 5 Neural Rendering active and FG off. The Full House run `20261215-motion-vodka-full-house` used the [movement benchmark](MOVEMENT-BENCHMARK.md) with screenshots. The before/after images show Jason walking from the mural wall to the crossing. Images 120–127 seconds show the mural circling out of view and returning at the same crossing, which confirms a full camera turn.

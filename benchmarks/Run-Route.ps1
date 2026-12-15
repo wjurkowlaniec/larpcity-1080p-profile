@@ -8,6 +8,8 @@ param(
     [ValidateRange(45, 600)] [int]$RouteStartSeconds = 95,
     [ValidateRange(5, 590)] [int]$ContinueSeconds = 30,
     [string]$Route = (Join-Path $PSScriptRoot 'walk-and-spin.json'),
+    [string]$DlssDirectory,
+    [string]$CacheRoot,
     [switch]$Capture
 )
 
@@ -62,8 +64,8 @@ if ($Capture) {
 }
 
 $env:LARP_DATA_DIR = $data
-$env:LARP_CACHE_DIR = Join-Path $runtimePath 'cache'
-$env:LARP_DLSS_PATH = Join-Path $bin 'dlss'
+$env:LARP_CACHE_DIR = if ($CacheRoot) { (Resolve-Path -LiteralPath $CacheRoot).Path } else { Join-Path $runtimePath 'cache' }
+$env:LARP_DLSS_PATH = if ($DlssDirectory) { (Resolve-Path -LiteralPath $DlssDirectory).Path } else { Join-Path $bin 'dlss' }
 $env:LARP_SHADER_REPLACE = Join-Path $bin 'shader-replace'
 if ($Runtime -eq 'Vodka') { $env:LARP_STREAMLINE_DIR = Join-Path $runtimePath 'streamline' }
 $env:LARP_CONTROLS = 'pad'
@@ -89,6 +91,9 @@ $report = [ordered]@{
     snapshot = $source
     settingsSha256 = $settingsHash
     initialSaveSha256 = $initialSaveHash
+    requestedVSync = $env:LARP_VSYNC
+    dlssDirectory = $env:LARP_DLSS_PATH
+    cacheRoot = $env:LARP_CACHE_DIR
     phases = $phases
     captureEnabled = [bool]$Capture
 }
@@ -145,6 +150,7 @@ try {
         })
         $report.inputAccepted = [bool]($lines -match 'input script: played')
         $report.output1080p = [bool]($lines -match 'swap chain 1920x1080|swap chain: presenting to a window width=1920 height=1080')
+        $report.presentationEvidence = @($lines -match 'swap chain: presenting to a window')
         $report.neuralEvidence = @($lines -match 'neural rendering: the first frame was evaluated')
         $report.frameGenerationEvidence = @($lines -match 'DLSS frame generation:' | Select-Object -Unique -First 12)
         $report.errors = @($lines -match 'DXGI_ERROR_DEVICE_(HUNG|REMOVED)|0x887A000[56]|0x80000003|title found no audio output')
