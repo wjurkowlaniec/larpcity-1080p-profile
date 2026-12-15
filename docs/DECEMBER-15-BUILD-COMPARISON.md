@@ -31,3 +31,5 @@ Each run contributed seven approximately five-second route windows. The referenc
 `rc14-warmup` used a fresh cache. It verified the 1080p launch, scripted controller and 2,048 MiB NVIDIA driver shader heap. After more than four minutes the loading sequence still showed 80,286 pending pipelines and one draw per frame. The test stopped there, preserving its partial cache for another attempt. The 60 FPS logged during loading is excluded from gameplay results.
 
 The v1.3.1 stable test uses its own cache with a copy of the translated shaders from the previously tested v1.3.1-rc.3-test1. It starts with a fresh pipeline directory. Release notes document changes to some shader programs since that candidate, so the stable runtime still validates the copied artifacts and rebuilds what it needs. [v1.3.1-rc.4 cache notes](https://github.com/larpcity/larp/releases/tag/v1.3.1-rc.4)
+
+`stable131-warmup` stayed in the front end for more than four minutes. The last pre-stop log showed 57,678 pending pipelines and 14 draws per frame. The controlled stop left the cache in its separate runtime directory. The run produced no valid gameplay FPS window.
