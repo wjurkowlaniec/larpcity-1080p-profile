@@ -1,0 +1,18 @@
+# December 15, 2026 build and image-quality comparison
+
+The play target is 1920×1080 at 60 Hz with Series S and DLSS Frame Generation 2×. The reference PC has an RTX 5090 and uses DLSS Ultra Quality. Compare the rendered frame rate, the slowest windows of the city route and the actual FG backend. The test profiles start from copies of the same Full House save.
+
+## Rollback
+
+Before opening a newer build, the existing v1.3.0-rc.1 `Larp` directory was copied locally with the executable, configuration, saves, storage, mods and its shader and pipeline cache. The archive contains 101,459 cache files totaling 11,575,591,799 bytes. A read-only directory comparison found no differences at the time of copying. The executable and settings hashes also matched. Each candidate gets a separate runtime and cache. The archive is retained as a ready-to-copy folder so the reference build can be restored with its warm cache.
+
+## Candidates checked against upstream releases
+
+| Candidate | Reason to test | Evidence at preparation |
+| --- | --- | --- |
+| [LarpCity v1.3.1 stable](https://github.com/larpcity/larp/releases/tag/v1.3.1) | NVIDIA mesh rendering and sun-shadow fixes. Useful stable comparison. | NVIDIA FULL asset verified with the upstream SHA-256. |
+| [LarpCity v1.4-rc.1](https://github.com/larpcity/larp/releases/tag/v1.4-rc.1) | Test build with ray-tracing fixes and changes relevant to shadow, smoke and fire rendering. The first run needs a full shader rebuild. | NVIDIA FULL asset verified with the upstream SHA-256. |
+| [Vodka v0.7.5](https://github.com/skuza-oss/vodka/releases/tag/v0.7.5) | Alternative runtime with experimental DLSS Neural Rendering and optional Reflex 2 Frame Warp. | Portable asset verified with the upstream SHA-256. |
+| [Darner v2026.12.14.08](https://github.com/tyr0nsur/Darner/releases/tag/v2026.12.14.08) | Another available candidate for a future graphics comparison. | Release reviewed. |
+
+The archived reference is separate from the reproducible settings preset in this repository. For the controlled build comparisons, the test launcher disables external mods and sets object detail distance to 0.5. The 0.75 test changes only that setting. Neural Rendering is evaluated separately and requires an execution log showing that the model actually ran.
