@@ -1,0 +1,35 @@
+[
+  { "name": "stationary", "seconds": 10, "inputs": [] },
+  {
+    "name": "walk",
+    "seconds": 15,
+    "inputs": [
+      [0, "stick l 0 0.75"],
+      [7, "stick l 0 0"],
+      [8, "stick l 0 0.75"],
+      [14, "stick l 0 0"]
+    ]
+  },
+  {
+    "name": "camera-sweep",
+    "seconds": 15,
+    "inputs": [
+      [0, "stick r 0.8 0"],
+      [13, "stick r 0 0"]
+    ]
+  },
+  {
+    "name": "walk-and-pan",
+    "seconds": 20,
+    "inputs": [
+      [0, "stick l 0 0.75"],
+      [0, "stick r -0.3 0"],
+      [5, "stick r 0 0"],
+      [8, "stick l 0 0"],
+      [10, "stick l 0.45 0.55"],
+      [10, "stick r 0.3 0"],
+      [14, "stick r 0 0"],
+      [18, "stick l 0 0"]
+    ]
+  }
+]
