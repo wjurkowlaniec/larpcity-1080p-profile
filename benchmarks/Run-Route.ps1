@@ -7,6 +7,7 @@ param(
     [ValidateSet('Vodka', 'Larp')] [string]$Runtime = 'Vodka',
     [ValidateRange(45, 600)] [int]$RouteStartSeconds = 95,
     [ValidateRange(5, 590)] [int]$ContinueSeconds = 30,
+    [string]$Route = (Join-Path $PSScriptRoot 'walk-and-spin.json'),
     [switch]$Capture
 )
 
@@ -21,7 +22,7 @@ $bin = if ($Runtime -eq 'Vodka') { $runtimePath } else { Join-Path $runtimePath 
 $exe = Join-Path $bin ($Runtime.ToLowerInvariant() + '.exe')
 $game = Join-Path (Resolve-Path -LiteralPath $GameDirectory).Path 'game_scarlett_master.exe'
 $source = (Resolve-Path -LiteralPath $Snapshot).Path
-foreach ($required in @($exe, $game, (Join-Path $source 'settings.ini'), (Join-Path $source 'saves'))) {
+foreach ($required in @($exe, $game, $Route, (Join-Path $source 'settings.ini'), (Join-Path $source 'saves'))) {
     if (-not (Test-Path -LiteralPath $required)) { throw "Missing required path: $required" }
 }
 $runPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RunDirectory)
@@ -39,8 +40,12 @@ $initialSaveHash = @(Get-ChildItem -LiteralPath (Join-Path $title 'saves') -Recu
 
 $steps = @("${ContinueSeconds}s press A 500")
 $phaseStart = $RouteStartSeconds
-$phases = foreach ($phase in (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'walk-and-spin.json') -Raw | ConvertFrom-Json)) {
-    foreach ($inputStep in $phase.inputs) { $steps += '{0}s {1}' -f ($phaseStart + $inputStep[0]), $inputStep[1] }
+$phases = foreach ($phase in (Get-Content -LiteralPath $Route -Raw | ConvertFrom-Json)) {
+    if ($phase.seconds -lt 2) { throw "Route phase must last at least two seconds: $($phase.name)" }
+    foreach ($inputStep in $phase.inputs) {
+        if ($inputStep[0] -lt 0 -or $inputStep[0] -ge $phase.seconds) { throw "Input is outside phase: $($phase.name)" }
+        $steps += '{0}s {1}' -f ($phaseStart + $inputStep[0]), $inputStep[1]
+    }
     [pscustomobject]@{ name = $phase.name; start = $phaseStart; end = $phaseStart + $phase.seconds }
     $phaseStart += $phase.seconds
 }
@@ -49,7 +54,10 @@ $inputPath = Join-Path $runPath 'input.txt'
 if ($Capture) {
     Add-Type -AssemblyName System.Windows.Forms
     Add-Type -AssemblyName System.Drawing
-    $captureTimes = @(($RouteStartSeconds + 8), ($RouteStartSeconds + 18)) + @(($RouteStartSeconds + 25)..($RouteStartSeconds + 39)) + @($RouteStartSeconds + 51)
+    $captureTimes = @(foreach ($phase in $phases) {
+        if ($phase.name -eq 'camera-sweep') { $phase.start..($phase.end - 1) }
+        else { $phase.start + [int][math]::Floor($phase.seconds / 2) }
+    })
     $captureIndex = 0
 }
 

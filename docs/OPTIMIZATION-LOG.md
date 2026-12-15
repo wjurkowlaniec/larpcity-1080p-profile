@@ -4,6 +4,18 @@
 
 See the [December 15 comparison](DECEMBER-15-BUILD-COMPARISON.md) for the archived reference build, newly verified candidates and benchmark results.
 
+## December 15 Vodka movement check
+
+Vodka v0.7.5 ran at 1920×1080 with Series S, DLSS Ultra Quality, DLSS 5 Neural Rendering active and FG off. The Full House run `20261215-motion-vodka-full-house` used the [movement benchmark](MOVEMENT-BENCHMARK.md) with screenshots. The before/after images show Jason walking from the mural wall to the crossing. Images 120–127 seconds show the mural circling out of view and returning at the same crossing, which confirms a full camera turn.
+
+| Full House phase | Whole windows | Rendered FPS range | Window p95 range | Longest frame |
+| --- | ---: | ---: | ---: | ---: |
+| Forward walk | 2 | 60.0 | 17.0 ms | 17.5 ms |
+| Camera sweep | 2 | 58.7–59.9 | 18.4–23.3 ms | 27.0 ms |
+| Walk and pan | 3 | 59.0–60.0 | 16.9–19.8 ms | 24.3 ms |
+
+The walk-to-sweep window had one pipeline pending and 58.8 FPS. The first city window included a 633.3 ms frame before the measured route. The user-facing save was copied and checked by hash; all motion runs use separate working copies. The existing LarpCity build and warm cache are the rollback reference.
+
 ## Reference sessions, December 2026
 
 The tests used Windows, an RTX 5090, driver 621.47, a Core Ultra 9 285K and 128 GB RAM. The reference output was 1920×1080 at 60 Hz. The LarpCity build comparison below used Series S, DLSS Performance, FG off and warmed caches in Full House. Each run started from the same copy of the save with a timed walking sequence. Traffic and collisions could change the end position. The reported p95 in this table is the mean of the per-window p95 values across 20 gameplay windows.
