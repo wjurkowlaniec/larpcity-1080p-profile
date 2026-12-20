@@ -1,5 +1,18 @@
 # Optimization log
 
+## December 20 Vodka v0.8.1 upgrade
+
+Installed the [v0.8.1 Windows portable release](https://github.com/skuza-oss/vodka/releases/tag/v0.8.1) alongside v0.7.5. Verified the ZIP against GitHub's SHA-256 digest and copied the previous cache. Verified the migrated settings, save and storage files by hash before launch. The D3D12, DLSS and Streamline components already matched the release's runtime versions.
+
+The first run still showed shader preparation at 70% after 145 seconds, with 68,665 of 97,741 pipelines ready. The retry set `LARP_LAZY_PIPELINES=1`, loaded the Full House snapshot and completed the timed walk and camera sweep. The log confirmed a 1920×1080 swap chain, VSync on, Neural Rendering active and zero queued pipelines across the sampled route. The preset requested DLAA, 125% draw distance and Frame Generation off. The route ended without a GPU device error.
+
+| City route | Rendered FPS across windows | Mean window FPS | Window p95 range | Longest frame |
+| --- | ---: | ---: | ---: | ---: |
+| v0.7.5, December 15 | 58.9–60.0 | 59.9 | 16.8–18.0 ms | 23.7 ms |
+| v0.8.1 with selective startup, December 20 | 52.2–60.0 | 56.5 | 17.2–23.5 ms | 29.5 ms |
+
+Each row covers 13 sampled windows on the same scripted city route. The v0.8.1 result is one short run. On request, the desktop shortcut was set to v0.8.1 with selective startup. The old runtime, cache and pre-upgrade saves remain in the v0.7.5 directory. To roll back, first close the game and back up the active v0.8.1 `saves` and `storage`. Migrate those directories before continuing on v0.7.5 so any progress after the upgrade follows the player.
+
 ## December 15 build and image-quality comparison
 
 See the [December 15 comparison](DECEMBER-15-BUILD-COMPARISON.md) for the archived reference build, newly verified candidates and benchmark results.

@@ -2,11 +2,12 @@
 
 ## Preferred launch with Vodka
 
-The preferred profile on the reference PC uses **Vodka v0.7.5, 1920×1080 at a 60 FPS target, DLAA, 125% draw distance and DLSS 5 Neural Rendering**, with VSync on and Frame Generation off. The player chose this profile after seeing it during the longer city trial. [Image quality and frame-time results](docs/VODKA-QUALITY-2026-12-15.md)
+The GTA6 shortcut on the reference PC launches **Vodka v0.8.1 at 1920×1080 with a 60 FPS target, DLAA, 125% draw distance, DLSS 5 Neural Rendering and VSync**. Frame Generation is off. The same city route ran faster on v0.7.5, which is available for rollback. [December 20 upgrade results](docs/OPTIMIZATION-LOG.md#december-20-vodka-v081-upgrade)
 
-On the reference PC, open the desktop shortcut **GTA6**. For a new installation, install [Vodka v0.7.5](https://github.com/skuza-oss/vodka/releases/tag/v0.7.5) and use **Get Runtimes** to install NVIDIA DLSS and Neural Rendering. Run the launcher from PowerShell 7 with your own paths.
+For a new installation, install [Vodka v0.8.1](https://github.com/skuza-oss/vodka/releases/tag/v0.8.1) and use **System → Runtimes** to install NVIDIA DLSS and Neural Rendering. Run the launcher from PowerShell 7 with your own paths. The reference PC shortcut enables selective pipeline loading to avoid replaying the entire imported pipeline list on startup.
 
 ```powershell
+$env:LARP_LAZY_PIPELINES = '1'
 .\Start-Vodka.ps1 -VodkaRoot 'D:\Vodka' -GameDirectory 'D:\MyGame'
 ```
 
