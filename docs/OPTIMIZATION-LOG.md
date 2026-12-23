@@ -1,5 +1,11 @@
 # Optimization log
 
+## December 23 Vodka v0.9.1 upgrade
+
+Installed the [v0.9.1 portable Windows release](https://git.vodka.build/skuza/vodka/releases/tag/v0.9.1) alongside v0.8.1. Verified the package against the published SHA-256, checked the copied D3D12 and NVIDIA components with the release's runtime installer, and verified all 42 files in the copied profile against their originals. The player keeps the previously configured PS5 Pro values. This upgrade does not reapply the redesigned graphics preset.
+
+Verified the new executable, the desktop launcher's profile path, and the binding stage with zero missing imports. Gameplay and FPS were not measured. The two versions share the existing cache through a directory junction. Copies of the previous launch script and pipeline indexes are in the local upgrade backup. Each version has a separate save directory. Before rolling back and resuming play, transfer any newer saves from the active profile.
+
 ## December 20 Vodka v0.8.1 upgrade
 
 Installed the [v0.8.1 Windows portable release](https://github.com/skuza-oss/vodka/releases/tag/v0.8.1) alongside v0.7.5. Verified the ZIP against GitHub's SHA-256 digest and copied the previous cache. Verified the migrated settings, save and storage files by hash before launch. The D3D12, DLSS and Streamline components already matched the release's runtime versions.

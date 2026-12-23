@@ -2,9 +2,9 @@
 
 ## Preferred launch with Vodka
 
-The GTA6 shortcut on the reference PC launches **Vodka v0.8.1 at 1920×1080 with a 60 FPS target, DLAA, 125% draw distance, DLSS 5 Neural Rendering and VSync**. Frame Generation is off. The same city route ran faster on v0.7.5, which is available for rollback. [December 20 upgrade results](docs/OPTIMIZATION-LOG.md#december-20-vodka-v081-upgrade)
+The GTA6 shortcut on the reference PC launches **Vodka v0.9.1 at 1920×1080 with a 60 FPS target, DLAA, 125% draw distance, DLSS 5 Neural Rendering and VSync**. Frame Generation is off. The shortcut uses the existing PS5 Pro graphics overrides and starts the title in Series X mode. [December 23 upgrade notes](docs/OPTIMIZATION-LOG.md#december-23-vodka-v091-upgrade)
 
-For a new installation, install [Vodka v0.8.1](https://github.com/skuza-oss/vodka/releases/tag/v0.8.1) and use **System → Runtimes** to install NVIDIA DLSS and Neural Rendering. Run the launcher from PowerShell 7 with your own paths. The reference PC shortcut enables selective pipeline loading to avoid replaying the entire imported pipeline list on startup.
+For a new installation, install [Vodka v0.9.1](https://git.vodka.build/skuza/vodka/releases/tag/v0.9.1) and use **System → Runtimes** to install NVIDIA DLSS and Neural Rendering. Run the launcher from PowerShell 7 with your own paths. The reference PC shortcut enables selective pipeline loading to avoid replaying the entire imported pipeline list on startup. If you've already applied the PS5 Pro graphics settings in Vodka, pass `-ConsoleModel series-x` to select the corresponding console model.
 
 ```powershell
 $env:LARP_LAZY_PIPELINES = '1'

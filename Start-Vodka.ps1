@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)] [string]$VodkaRoot,
     [Parameter(Mandatory)] [string]$GameDirectory,
     [string]$DataRoot,
-    [switch]$PrepareOnly
+    [switch]$PrepareOnly,
+    [ValidateSet('series-s', 'series-x')] [string]$ConsoleModel = 'series-s'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -57,7 +58,7 @@ Write-Host "Session log: $log"
 Push-Location -LiteralPath $runtime
 try {
     $ErrorActionPreference = 'Continue'
-    & $vodka run $game --console series-s --execute 2>&1 | Tee-Object -FilePath $log
+    & $vodka run $game --console $ConsoleModel --execute 2>&1 | Tee-Object -FilePath $log
     $gameExit = $LASTEXITCODE
 } finally {
     Pop-Location
